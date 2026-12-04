@@ -46,6 +46,8 @@ Generated from `@syncfusion/ej2-base` 35.2.12 `src/validate-lic.js`; the maintai
 
 ## .NET validator platform names (for the key-check templates)
 
+UI platforms the validator supports: `Blazor`, `MAUI`, `UWP`, `WindowsForms`, `WPF`, `WinUI`, plus the document and viewer SDK names below. **ASP.NET Core and ASP.NET MVC have no validator platform**; the `ASPNETCore` / `ASPNETMVC` names in older versions are not used by this skill. Check their keys with `npx syncfusion-license activate`, the same as JavaScript keys. Xamarin is not checked either.
+
 | Version | Names |
 |---|---|
 | v34.1.29+ | UIComponent, PDF, Word, Excel, PowerPoint, WordToPDF, ExcelToPDF, PowerPointToPDF, PDFViewer, WordEditor, SpreadsheetEditor, SchedulerSDK, GanttSDK, DiagramSDK, RichTextEditorSDK, GridSDK, ChartSDK, FileManagerSDK, Markdown |

@@ -275,15 +275,16 @@ for (const pr of sfProjects) {
 }
 function validatorPlatformFor(name, kind, mj) {
   const era = mj >= 34 ? 3 : mj >= 31 ? 2 : 1;
-  const plat = { aspnetcore: 'ASPNETCore', aspnet: 'ASPNETMVC', 'blazor-wasm': 'Blazor', maui: 'MAUI', xamarin: 'Xamarin', wpf: 'WPF', winforms: 'WindowsForms', winui: 'WinUI', uwp: 'UWP', dotnet: 'UIComponent' }[kind];
+  // The .NET validator has no UI platform for ASP.NET Core, ASP.NET MVC or Xamarin: those keys are checked with the npx/JavaScript command (keyCheck.web).
+  const plat = { 'blazor-wasm': 'Blazor', maui: 'MAUI', wpf: 'WPF', winforms: 'WindowsForms', winui: 'WinUI', uwp: 'UWP', dotnet: 'UIComponent' }[kind];
   const n = name.toLowerCase();
   const doc = [[/pdfviewer|sfpdfviewer/, 'PDFViewer'], [/documenteditor|wordprocessor|wordeditor/, 'WordEditor'], [/spreadsheet/, 'SpreadsheetEditor'], [/docio\.?renderer|docio.*renderer/, 'WordToPDF'], [/xlsio\.?renderer/, 'ExcelToPDF'], [/presentation\.?renderer|presentationrenderer/, 'PowerPointToPDF'], [/\.docio/, 'Word'], [/\.xlsio/, 'Excel'], [/\.presentation/, 'PowerPoint'], [/\.pdf|pdftoimage/, 'PDF'], [/markdown/, 'Markdown']];
   for (const [re, p] of doc) if (re.test(n)) {
-    if (era === 1) return /PDFViewer|WordEditor|SpreadsheetEditor/.test(p) ? (plat || 'UIComponent') : 'FileFormats';
+    if (era === 1) return /PDFViewer|WordEditor|SpreadsheetEditor/.test(p) ? (plat || null) : 'FileFormats';
     if (era >= 2 && p === 'Markdown' && era < 3) break;
     return p;
   }
-  return plat || 'UIComponent';
+  return plat || null;
 }
 
 // ---------------------------------------------------------------- Flutter, Java
@@ -336,7 +337,7 @@ if (npmComponents.size && (npmMajor || 99) >= 31) {
   const needSdk = [...npmComponents].filter(c => !covers('essentialui', c));
   if (needSdk.length) add('EDITIONS-NEEDED', 'info', 'key', `Components that the UI Edition key does not cover: ${needSdk.join(', ')}`, `Confirm the registered key(s) include: ${needSdk.map(c => `${c} → ${per[c].filter(e => e !== 'UI Edition').join(' or ')}`).join('; ')}. Join several keys with ";".`, 'Edition matrix (references/edition-matrix.md)');
 }
-if (validatorPlatforms.size) validatorPlatforms.delete(undefined);
+validatorPlatforms.delete(undefined); validatorPlatforms.delete(null);
 
 // ---------------------------------------------------------------- symptom detection
 let messageMeaning = null;
@@ -369,7 +370,7 @@ const era = v => v ? (v >= 34 ? 'v34.1.29+ (UIComponent + SDK editions)' : v >= 
 const detection = { platforms, possibleSymptoms, symptom: symptom || 'unknown', symptomSource: symptomSource || 'not determined', needToAsk,
   syncfusionVersion: { npm: npmMajor, nuget: nugetMajor, keyEra: era(nugetMajor || npmMajor) }, message: messageMeaning || (message ? { kind: 'unrecognised' } : null) };
 const keyCheck = {
-  web: hasNpmSf && !serverDecided ? 'From an empty temporary folder (with a copy of syncfusion-license.txt, or SYNCFUSION_LICENSE set; never pasted into chat), run `node <project>/node_modules/@syncfusion/ej2-base/bin/syncfusion-license.js activate`; it reports a wrong version or invalid key without changing the project.' : null,
+  web: (hasNpmSf && !serverDecided) || sfProjects.some(p => p.kind === 'aspnetcore' || p.kind === 'aspnet') ? 'From an empty temporary folder (with a copy of syncfusion-license.txt, or SYNCFUSION_LICENSE set; never pasted into chat), run `node <project>/node_modules/@syncfusion/ej2-base/bin/syncfusion-license.js activate`; it reports a wrong version or invalid key without changing the project.' : null,
   dotnet: validatorPlatforms.size ? { platforms: [...validatorPlatforms], version: mostCommon(nugetVersions) || nugetMajor, run: `scripts/validate-key-templates/dotnet → dotnet run -p:SyncfusionVersion=${mostCommon(nugetVersions) || '<installed version>'} -- ${[...validatorPlatforms].join(' ')}` } : null
 };
 const bundle = { project: path.basename(root), detection, editions, projects: sfProjects.map(p => ({ project: rel(p.p), kind: p.kind, packages: [...p.refs, ...p.hintRefs].map(r => `${r.name}@${r.v || '?'}`) })),

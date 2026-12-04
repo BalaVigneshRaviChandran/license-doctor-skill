@@ -7,11 +7,6 @@ key validity, edition compatibility, registration configuration, package duplica
 mismatch, or related licensing configuration. When the key is valid, it suggests fixes for
 registration mistakes. It never prints, stores or commits a license key.
 
-> **A valid key does not mean the project is fully licensed.** The validator does not check which
-> editions you own or whether they cover the components you use. It also does not check that
-> registration runs early enough, that there is no duplicate `ej2-base`, that the server process
-> holds the key, or that every deployment and CI environment has it.
-
 ## Quick Start
 
 ### Using npx
@@ -84,7 +79,7 @@ expired or wrong-edition key. You fix those in your Syncfusion account.
 | What each banner or error message means | [messages.md](skills/syncfusion-license-doctor/references/messages.md) |
 | What each scanner finding means and how to fix it | [findings.md](skills/syncfusion-license-doctor/references/findings.md) |
 | Which components need which edition | [edition-matrix.md](skills/syncfusion-license-doctor/references/edition-matrix.md) |
-| Key validators for Blazor, MAUI, UWP, WinForms, WPF, WinUI and document SDKs | [validate-key-templates](skills/syncfusion-license-doctor/scripts/validate-key-templates/README.md) |
+| Key validators for Blazor, MAUI, UWP, WinForms, WPF, WinUI and document SDKs | [validate-key-templates](skills/syncfusion-license-doctor/scripts/validate-key-templates/dotnet) |
 
 Flutter 18.3 and later, and `Syncfusion.Maui.Toolkit`, need no key. The skill does not add one.
 

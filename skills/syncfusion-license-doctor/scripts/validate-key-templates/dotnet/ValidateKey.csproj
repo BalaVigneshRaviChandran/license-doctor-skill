@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Checks a Syncfusion license key with Syncfusion's own validator. -->
-  <!-- Run from a folder containing syncfusion-license.txt: use dotnet run with the project path, SyncfusionVersion, and the platform names, e.g. UIComponent PDFViewer. See README. -->
+  <!-- Run from a folder containing syncfusion-license.txt: use dotnet run with the project path, SyncfusionVersion, and the platform names, e.g. UIComponent PDFViewer. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>

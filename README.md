@@ -26,7 +26,7 @@ My Syncfusion PDF Viewer shows a license banner even though I registered the key
 ## Requirements
 
 - Node.js 18 or later, to run the scanner
-- The .NET 8 SDK, to validate keys for Blazor, .NET MAUI, UWP, WinForms, WPF, WinUI and for the
+- The .NET 8 SDK or later, to validate keys for Blazor, .NET MAUI, UWP, WinForms, WPF, WinUI and for the
   document and viewer SDKs (PDF, Word, Excel, PowerPoint, PDF Viewer, Spreadsheet Editor, Document Editor)
 - ASP.NET Core and ASP.NET MVC keys have no .NET validator. They are checked with the same
   `syncfusion-license activate` command as JavaScript keys, so they need only Node.js

@@ -4,12 +4,15 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <SyncfusionVersion Condition="'$(SyncfusionVersion)' == ''">35.2.12</SyncfusionVersion>
-    <DefineConstants Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(SyncfusionVersion)', '34.1.29'))">$(DefineConstants);SYNCFUSION_ARRAY_VALIDATION_API</DefineConstants>
+    <DefineConstants Condition="'$(SyncfusionVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(SyncfusionVersion)', '34.1.29'))">$(DefineConstants);SYNCFUSION_ARRAY_VALIDATION_API</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Syncfusion.Licensing" Version="$(SyncfusionVersion)" />
   </ItemGroup>
+  <Target Name="RequireSyncfusionVersion" BeforeTargets="Restore">
+    <Error Condition="'$(SyncfusionVersion)' == ''" Text="Pass the installed Syncfusion version, for example: -p:SyncfusionVersion=35.2.15" />
+  </Target>
 </Project>

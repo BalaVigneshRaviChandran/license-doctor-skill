@@ -14,7 +14,7 @@ registration mistakes. It never prints, stores or commits a license key.
 The following command installs the skill into your workspace.
 
 ```bash
-npx skills add https://gitea.syncfusion.com/essential-studio/license-doctor-skill.git
+npx skills add https://github.com/syncfusion/license-doctor-skill.git
 ```
 
 Then describe the problem to your agent in plain words:
@@ -38,7 +38,6 @@ The skill folder contains:
 - `SKILL.md`: The steps, rules and constraints the agent follows.
 - `references/`: Banner messages, findings, registration by platform, and the edition matrix.
 - `scripts/`: The offline project scanner and the key validators.
-- `evals/`: Agent-level test cases with prompts, sample projects and graders.
 
 When a prompt mentions a Syncfusion license popup, trial banner, invalid key, or a watermark in an
 exported file, the agent applies this skill in a fixed order:

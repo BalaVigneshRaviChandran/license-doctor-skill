@@ -4,7 +4,7 @@ Pass any message the user shares to the scanner with `--message`; it classifies 
 
 | Message (stable fragment) | Where it appears | Meaning | Next step |
 |---|---|---|---|
-| "Created with a trial version of Syncfusion PDF library / Excel library / Essential PDF… or registered the wrong key" | Inside a saved, downloaded, printed or exported file | The library that wrote the file found no valid key. Often a different copy (duplicate `ej2-base`) or a different process (web service, demo service). In EJ2 v35 there is **no banner** for this. | Scanner findings for the file-writing layer. |
+| "Created with a trial version of Syncfusion PDF library / Excel library / Essential PDF… or registered the wrong key" | Inside a saved, downloaded, printed or exported file | The library that wrote the file found no valid key. Often a different copy (duplicate `ej2-base`) or a different process (web service, demo service). In the latest EJ2 version there is **no banner** for this. | Scanner findings for the file-writing layer. |
 | "This application was built using a trial version… a valid license key must be included" / "…include the valid license key" | Banner (web) or popup (.NET) | No key was found by the code showing it. | Registration location and timing. |
 | "…trial version…, which has now expired" / "Your Syncfusion trial license has expired" / "license key has expired" (npx) | Banner, popup, terminal | Trial key expired. | Licensed key or new trial key. |
 | "The included Syncfusion license key is invalid" / "license is invalid" | Banner, popup | Key does not fit this version, platform or edition, or is malformed. | Version alignment, then the official key validator. |

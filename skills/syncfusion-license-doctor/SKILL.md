@@ -1,6 +1,6 @@
 ---
 name: syncfusion-license-doctor
-description: Diagnose and fix Syncfusion licensing problems on every platform — React, Angular, Vue, JavaScript/CDN, Blazor, ASP.NET Core, ASP.NET/MVC, .NET MAUI, Xamarin, Flutter, WPF, WinForms, WinUI, UWP, Java, Document SDK and PDF Viewer SDK. Use whenever a user mentions a Syncfusion license popup, trial banner, "license key is invalid", version or platform mismatch, "valid only for the UI Components/SDK", "Created with a trial version" text or a watermark in a downloaded, printed, saved or exported PDF or Excel file, a licensing warning only in CI or after an upgrade, npx syncfusion-license errors, "RegisterLicense does not exist", "Could not load Syncfusion.Licensing", or says the key is registered but the message will not go away. Use it before suggesting that anyone regenerate or re-register a key.
+description: Diagnose and fix Syncfusion licensing problems on every platform — React, Angular, Vue, JavaScript/CDN, Blazor, ASP.NET Core, ASP.NET/MVC, .NET MAUI, Xamarin, Flutter, WPF, WinForms, WinUI, UWP, Java, Document SDK and PDF Viewer SDK. Use whenever a user reports an unexplained banner or popup in a Syncfusion project, even without the word "license", or mentions a Syncfusion license popup, trial banner, "license key is invalid", version or platform mismatch, "valid only for the UI Components/SDK", "Created with a trial version" text or a watermark in a downloaded, printed, saved or exported PDF or Excel file, a licensing warning only in CI or after an upgrade, npx syncfusion-license errors, "RegisterLicense does not exist", "Could not load Syncfusion.Licensing", or says the key is registered but the message will not go away. Use it before suggesting that anyone regenerate or re-register a key.
 metadata:
   author: "Syncfusion Inc"
   version: "1.0.0"
@@ -10,13 +10,25 @@ metadata:
 
 Most failed licensing fixes repair the wrong layer: a new key is generated when the message actually comes from a second copy of the license code, a separate web service, a missing edition, or registration that runs too late. Regenerating a key fixes none of those. So check the project first and change keys last.
 
+## When this skill applies: judge the meaning, not the words
+
+Use this skill whenever the user describes something unwanted that appears in a page, app or file and could come from Syncfusion. They will rarely say "license". Treat all of these as licensing reports:
+
+- "trial banner", "trial message", "trial version text", "evaluation banner"
+- "a popup keeps showing", "red or yellow bar at the top or bottom of my page", "overlay on my grid"
+- "my PDF or Excel has a watermark", "Created with a trial version"
+- "the component says to buy or register", "key is not working", "message after upgrade"
+- Any short question such as "why is this banner here?" in a project that references `Syncfusion`, `@syncfusion/*` or `ej2` (check `*.csproj`, `package.json`, script tags).
+
+Do not wait for the words "license" or "Syncfusion". If the project uses Syncfusion and the user reports an unexplained banner, popup or watermark, assume licensing and start Step 0.
+
 ## Scope — what this skill does and does not do
 
-This skill **confirms and reports**. It does three things: (1) run the project and capture the exact banner or error, (2) validate that the customer's key is syntactically valid, compatible with the installed version and not expired, using Syncfusion's validator (Step 4), and (3) report which of these is the issue: key validity, edition compatibility, registration configuration (wrong place, late registration, empty server key), package duplication (duplicate `ej2-base`), platform mismatch, a demo service URL, or related licensing configuration. Where a cause cannot be confirmed, say so. A valid key does not prove licensing will succeed, and the validator does not check editions. 
+This skill **confirms and reports**. It does three things: (1) run the project and capture the exact banner or error, (2) validate that the customer's key is syntactically valid, compatible with the installed version and not expired, using Syncfusion's validator (Step 2), and (3) report which of these is the issue: key validity, edition compatibility, registration configuration (wrong place, late registration, empty server key), package duplication (duplicate `ej2-base`), platform mismatch, a demo service URL, or related licensing configuration. Where a cause cannot be confirmed, say so. A valid key does not prove licensing will succeed, and the validator does not check editions. 
 
-It cannot resolve key-related issues: an invalid, expired, wrong-version or wrong-edition key, or which editions the customer bought. When the cause is the key, say plainly "this is a key issue I cannot resolve; check or regenerate the key in your Syncfusion account, or contact Syncfusion support", and stop. Do not ask the user questions that only they could answer about their key (which editions they selected, which keys they own, whether to add another key). The only thing you may ask for is the key file in Step 4.
+It cannot resolve key-related issues: an invalid, expired, wrong-version or wrong-edition key, or which editions the customer bought. When the cause is the key, say plainly "this is a key issue I cannot resolve; check or regenerate the key in your Syncfusion account, or contact Syncfusion support", and stop. Do not ask the user questions that only they could answer about their key (which editions they selected, which keys they own, whether to add another key). The only thing you may ask for is the key file in Step 2.
 
-**Exception — the key validates cleanly.** When the Step 4 check shows the key is valid for the project's version and not expired (and no other key problem), the key itself is not the cause. Then look for how the key is registered (place, timing, duplicates, wrong platform call, a global override, several keys not joined with `;`, a key left commented out, server-side vs client-side registration) and suggest solutions. Report the finding and the proposed registration fix first, and apply it only after the user agrees (see "Report first, then ask before changing anything"). Even then, never print key values, and never swap in a different key or add a key you were not given.
+**Exception — the key validates cleanly.** When the Step 2 check shows the key is valid for the project's version and not expired (and no other key problem), the key itself is not the cause. Then look for how the key is registered (place, timing, duplicates, wrong platform call, a global override, several keys not joined with `;`, a key left commented out, server-side vs client-side registration) and suggest solutions. Report the finding and the proposed registration fix first, and apply it only after the user agrees (see "Report first, then ask before changing anything"). Even then, never print key values, and never swap in a different key or add a key you were not given.
 
 If validation reports a problem (wrong version, expired, not valid, platform-specific key), the key is the cause: report it and stop, as above.
 
@@ -44,7 +56,7 @@ Do not suggest any fix, and do not say what is wrong, until you know the exact m
      2. **Fallback (mandatory when the primary check finds nothing):** do not stop at "no banner". Read the whole visible text of the page (`document.body.innerText`, plus the text of any dialog, overlay or `position: fixed` element) and match it against the stable message fragments in `references/messages.md` (for example "trial version", "valid license key", "license key is invalid", "has expired", "not compatible with this platform", "Platform mismatch", "valid only for the", "key and package versions do not match"). Match case-insensitively and ignore whitespace differences. Do the same for the console messages and the server log.
      3. Report the result as one of: banner found by element (quote the text), banner found by text match (quote the matched text and the `messages.md` row), or no match by either method. List the pages checked, and say which components were on them.
      4. Also try the actions that can fail silently: Grid Excel/PDF/CSV export and any save or print. Open the exported file and look for trial or "wrong key" text, since no banner appears for those.
-   - **Desktop and mobile (WPF, WinForms, WinUI, UWP, MAUI, Xamarin, Flutter) and Java:** do not build or run the app to capture the message. These apps show the licensing message in a native popup or window that cannot be read from the shell, and there is no page to inspect. Skip the capture attempt and go straight to item 3: ask the user directly for the exact message (pasted text or a screenshot) and when it appears. Then validate their key (Step 4, with the project's own platform name, for example `WinUI`) and report the result to them.
+   - **Desktop and mobile (WPF, WinForms, WinUI, UWP, MAUI, Xamarin, Flutter) and Java:** do not build or run the app to capture the message. These apps show the licensing message in a native popup or window that cannot be read from the shell, and there is no page to inspect. Skip the capture attempt and go straight to item 3: ask the user directly for the exact message (pasted text or a screenshot) and when it appears. Then validate their key (Step 2, with the project's own platform name, for example `WinUI`) and report the result to them.
    - **File watermark (PDF, Excel):** if the export or download can be triggered by a script, trigger it and extract the text from the file.
    - **CI-only or after-upgrade problems:** these usually cannot be reproduced locally; go to item 3.
    - Never print or log the license key while doing this.
@@ -81,10 +93,9 @@ Typical case: a PDF Viewer app where the user uploads a Word/Excel/PowerPoint/im
 1. **Find which process wrote the file.** Trace the upload: read the client code for the URL it posts the file to (for example `.../pdfviewer/LoadFile`), then open that service's startup file (`Program.cs`/`Startup.cs`). The process that creates the file is the one that needs the key.
 2. **Read the server registration literally.** Check the argument given to `SyncfusionLicenseProvider.RegisterLicense`. An empty string, an unset or unread environment variable, a placeholder, or a commented-out call means the server has no key. Do not assume a variable holds a value; check where it is set.
 3. **A valid client key does not license the server.** Never conclude "the key is fine so the problem is elsewhere" from a working client registration alone.
-4. **Ignore findings from the skill's own `evals/` folders.** The scanner reads them as part of the repository; they are test fixtures, not the user's project. Report only findings under the user's own source.
-5. **Do not blame the wrong layer.** For this text, do not suggest regenerating the key, changing the npm version, or adding `ej2-base` fixes unless the scanner finds them in the user's own project and the server registration is already proven correct.
-6. **Validate the key per server platform (Step 4)** using the platforms the server actually uses (for example `PDF`, `WordToPDF`, `ExcelToPDF`, `PowerPointToPDF`). A "not valid" line for a platform the server does not use (for example `Blazor`) is not the cause; say so rather than reporting the key as broken.
-7. **Never write the key into code.** Supply it to the server from an environment variable or secret store. A code change alone does not fix anything, so do not edit the registration until you know where the key will come from:
+4. **Do not blame the wrong layer.** For this text, do not suggest regenerating the key, changing the npm version, or adding `ej2-base` fixes unless the scanner finds them in the user's own project and the server registration is already proven correct.
+5. **Validate the key per server platform (Step 2)** using the platforms the server actually uses (for example `PDF`, `WordToPDF`, `ExcelToPDF`, `PowerPointToPDF`). A "not valid" line for a platform the server does not use (for example `Blazor`) is not the cause; say so rather than reporting the key as broken.
+6. **Never write the key into code.** Supply it to the server from an environment variable or secret store. A code change alone does not fix anything, so do not edit the registration until you know where the key will come from:
    - **Check first whether the user already has the variable or secret.** Look in the service's `launchSettings.json`, `appsettings*.json`, user-secrets, `.env` files, and the shell (`echo %NAME%` on Windows, `echo $NAME` elsewhere). Never print the value; report only "set" or "not set".
    - **Already set under a name the user uses:** wire the registration to that exact name. Do not invent a new name.
    - **Not set, or you cannot tell:** do not assume. Either leave the code unchanged and give the instructions below, or ask the user which approach they prefer before editing. If you do edit (for example with a name you chose), say clearly that you chose the name and that the fix does nothing until the user sets it.
@@ -96,36 +107,7 @@ Typical case: a PDF Viewer app where the user uploads a Word/Excel/PowerPoint/im
      5. To upload a document again and report whether the watermark is gone.
    - Do not claim the issue is fixed until the user confirms that re-test.
 
-## Step 2 — Fix in the order printed
-
-### Report first, then ask before changing anything
-
-The default is read-only. Diagnosing (running the app, the scanner and the key check) needs no permission. Modifying the user's files does.
-
-1. After the Step 4 key check, send a diagnosis message and **end your turn**. It contains: the exact message you saw, the confirmed cause (or "unconfirmed" and why), the evidence (file and line, never key values), the key-check result with its limits, and the exact change you propose (file, what changes, why).
-2. Ask plainly: "Do you want me to apply this change?" Wait for a yes. A request such as "fix it" or "why do I get this watermark" before the diagnosis is not permission for a specific edit; show the proposal first.
-3. Apply only the approved change. If you find a second problem while editing, report it and ask again. Do not widen the change.
-4. Never edit code, config, `.gitignore`, `package.json` or environment settings in the same turn as the diagnosis. The only files you may create or edit without asking are the Step 4 temporary folder and its `.gitignore` entry.
-5. If you edited without asking, say so at once, list every file changed, and offer to revert. Do not just apologise.
-
-Fix critical findings first, then errors, then warnings. For each:
-
-1. Explain the evidence line in plain words (what is wrong and why it causes the symptom). Use `references/findings.md` for detail and `references/registration-by-platform.md` for the correct registration place.
-2. Do not make the change yet. Follow "Report first, then ask before changing anything" below. Edit only after the user agrees, and ask separately before deleting anything (`node_modules`, lockfiles, caches) or editing files outside the project.
-3. Re-run the scanner. Because only one banner shows at a time, repeat until no blocking finding remains.
-
-Then report the `EDITIONS-NEEDED` result if present: list which components need which edition (`references/edition-matrix.md`) as information only. Do not ask which editions the user selected, and never ask for the key itself. Whether the key has those editions is a key issue the user checks in their Syncfusion account.
-
-## Step 3 — Re-test the original symptom
-
-A clean scan is not proof. Only the original symptom disappearing is proof.
-
-1. **Re-test it yourself first.** Repeat the Step 0 capture on the same mapped set of pages (run the app, reload the page in a fresh headless session, trigger the export if you can) and compare the new banner text with the one you quoted. Report "the banner is gone" or "it now says '<text>'".
-2. **Ask the user to re-test only what you cannot observe:** a download or watermark you cannot trigger, a CI job, a desktop popup you cannot see, or a change only the user can make (such as a new key). Give the instruction as a plain message ("Replace the key, reload `/grid` in a fresh browser session, then tell me what you see") and end your turn. Do not open a blocking question form, and do not ask about a result that has not happened yet.
-3. **Do not give the user a diagnosis of the error until the Step 4 key check has run.** Run it first, so any key or edition advice rests on a confirmed result. Banner wording about an edition stays "from the banner, not yet confirmed" even after the check, because the CLI check does not test editions; say so, list the editions the used components need, and tell the user to confirm their key's editions in their Syncfusion account. Do not ask them which editions they chose.
-4. Report a stored key found in source (`SEC-KEY-IN-SOURCE`) as one separate short note after the main result. The scanner skips this finding when `.gitignore` already lists `syncfusion-license.txt`. Never tell the user to add that entry again, and never add a duplicate line.
-
-## Step 4 — Validate the key with Syncfusion's own validator (MANDATORY)
+## Step 2 — Validate the key with Syncfusion's own validator (MANDATORY)
 
 This step is required for every licensing report that involves a key, whether or not the banner already seems to explain the cause. Run it right after Step 1 and before you tell the user what the error means or what is wrong. Until it has run, label every conclusion "unconfirmed" and do not state a cause, an edition problem or a fix as fact. Do not wait for the problem to "still fail" before running it. Never read, print or ask for the key in the chat, and never print key values in tool output.
 
@@ -143,7 +125,16 @@ If the user declines or cannot provide the key, say plainly that the diagnosis i
 3. When a file is used, check only that it is not empty.
 4. Run the project's own CLI from inside the temporary folder and read only its output: `node <project>/node_modules/@syncfusion/ej2-base/bin/syncfusion-license.js activate`. The CLI uses `./syncfusion-license.txt` first, then `SYNCFUSION_LICENSE`, then a path argument, so always run it from the temporary folder instead of passing a path. It writes to `./node_modules/...` relative to the working folder, so the project's `node_modules` is not modified.
 5. Delete the `.sf-license-check` folder and confirm it is gone. The project's own `syncfusion-license.txt` is never deleted.
-6. Report the confirmed result in plain words. Quote the CLI line, then explain it, using the exact versions you found:
+6. **Count the result lines.** Count the result lines in the CLI output (`(INFO)`, `(Error)` and the other messages in the table below). One line means one key. More than one line means the file holds several keys joined with `;`: tell the user plainly, for example "your file has 2 keys". The CLI does not label its lines, so report them by position, in the order printed (result 1, result 2), which follows the order of the keys in the file. Do not open the file to match a line to a key text. Never edit, remove or reorder keys to test them one at a time.
+7. Report the confirmed result in plain words. Quote the CLI line, then explain it, using the exact versions you found. Give one row per result line, in the order printed. Use this layout for any number of keys, with the explanation for each line taken from the table below:
+
+| Position | CLI line (quoted) | Report |
+|---|---|---|
+| 1 | `<first line of the CLI output>` | <Report text of the matching row in the table below> |
+| 2 | `<second line of the CLI output>` | <Report text of the matching row in the table below> |
+| ... | one row for each further line | ... |
+
+With a single line, the table has one row (position 1).
 
 | CLI output | Report to the user |
 |---|---|
@@ -160,7 +151,7 @@ If the user answers no, report the diagnosis as unconfirmed (see the start of th
 
 **.NET desktop, mobile and Blazor, plus document and viewer SDKs: you run the check and create the empty file; the user only pastes the key into it (same flow as Web):**
 
-1. Find the installed Syncfusion version and `keyCheck.dotnet.platforms` from the scanner's JSON. The only UI platform names the .NET validator supports are `Blazor`, `MAUI`, `UWP`, `WindowsForms`, `WPF` and `WinUI`; pass the project's own one, as in Syncfusion's per-platform "CI license validation" docs. Add document and viewer SDK names (`PDF`, `Word`, `Excel`, `PowerPoint`, `WordToPDF`, `ExcelToPDF`, `PowerPointToPDF`, `PDFViewer`, `WordEditor`, `SpreadsheetEditor`) only for components actually used. Use `UIComponent` only for a plain .NET project with no UI platform. Names differ for older versions, see `references/edition-matrix.md`. Do not ask the user about versions.
+1. Find the installed Syncfusion version and `keyCheck.dotnet.platforms` from the scanner's JSON. The only UI platform names the .NET validator supports are `Blazor`, `MAUI`, `UWP`, `WindowsForms`, `WPF` and `WinUI`; pass one only when the project references a control package of that platform (a grid or a ribbon, for example), see "Choosing the platform parameters". Pass document and viewer SDK names (`PDF`, `Word`, `Excel`, `PowerPoint`, `WordToPDF`, `ExcelToPDF`, `PowerPointToPDF`, `PDFViewer`, `WordEditor`, `SpreadsheetEditor`) for the packages actually used. Use `UIComponent` only for a plain .NET project with no UI platform. Names differ for older versions, see `references/edition-matrix.md`. Do not ask the user about versions.
 2. Create an empty `.sf-license-check` folder inside the project root and confirm `.sf-license-check/` is covered by `.gitignore` (add it only if missing). You create the folder and file yourself; never ask the user to create them. If the project has a `syncfusion-license.txt`, copy it there; never move, edit or delete the original. Never extract or copy a key from source or config files (`RegisterLicense("...")`, `appsettings*.json`, `.env`). Otherwise create an empty `syncfusion-license.txt` there yourself and ask: "Please paste the license key your project uses into `<full temp path>/syncfusion-license.txt` and save it. Reply **yes** when done, or **no** if you would rather not." Do not open, print or quote the file. Check only that it is not empty. The validator reads only this file, not environment variables.
 3. Run from inside `.sf-license-check`: `dotnet run --project <skill>/scripts/validate-key-templates/dotnet -p:SyncfusionVersion=<installed version> -- <platforms>` and read only its output.
 4. Delete the `.sf-license-check` folder, even if the run failed, and confirm it is gone.
@@ -169,6 +160,19 @@ If the user answers no, report the diagnosis as unconfirmed (see the start of th
 **Choosing the platform parameters (per Syncfusion's CI license validation docs):**
 
 - Pass only platforms for Syncfusion libraries the project actually references, and pass the installed `Syncfusion.Licensing` version as `SyncfusionVersion`. Do not run every platform name; a "not valid" line for a platform the project does not use is noise, not a finding.
+- **Use only the scanner's list.** Pass the names in `keyCheck.dotnet.platforms` and nothing else. Do not add, rename or guess a name. If the list is empty or missing, say the platform could not be determined and ask the user which Syncfusion package they use.
+- **The package decides the platform, not the host app.** A WinForms, WPF or MAUI app is only a host. These packages are checked under their own name, even when the package name ends in `.Windows`, `.WinForms` or `.WPF`:
+
+  | Package contains | Platform name |
+  |---|---|
+  | `Spreadsheet` | `SpreadsheetEditor` |
+  | `PdfViewer` | `PDFViewer` |
+  | `DocumentEditor` | `WordEditor` |
+  | `PptxEditor` | `PowerPoint` |
+
+  Example: a WinForms app whose only Syncfusion packages are `Syncfusion.Spreadsheet.Windows` and `Syncfusion.Licensing` is checked with `SpreadsheetEditor` only. Do not add `WindowsForms` or `Excel`.
+- **The UI platform name is for UI controls only.** `WindowsForms`, `WPF`, `WinUI`, `UWP`, `MAUI` and `Blazor` are used only when the project references a control package of that platform.
+- **Report only what you ran.** If every line is VALID, say "the key is valid for the components your project uses, so the key is not the cause", then look at registration (see Scope, "Exception"). Never mention a platform you did not run.
 - **v34.1.29 and later:** specific platform names (`PDF`, `Word`, `Excel`, `PowerPoint`, `WordToPDF`, `ExcelToPDF`, `PowerPointToPDF`, `PDFViewer`, `UIComponent`, or the project's UI platform: `Blazor`, `MAUI`, `UWP`, `WindowsForms`, `WPF`, `WinUI`). The template uses the array overload `ValidateLicense(new[] { platform }, out message)`.
 - **v31.1.17 to v33.2.3:** the same specific names. The template uses the scalar overload `ValidateLicense(platform, out message)`. `FileFormats` is not supported from v31.1.17 onwards.
 - **Before v31.1.17:** use `FileFormats` for document libraries, or the UI platform name.
@@ -177,19 +181,48 @@ If the user answers no, report the diagnosis as unconfirmed (see the start of th
 
 **What a result means:** `VALID` means the key is syntactically valid, matches the installed version for that platform, and has not expired. It does **not** prove the project is fully licensed: it does not verify the customer's editions cover every component used, that registration happens early enough, that there is no duplicate `ej2-base`, that the server process is the one holding the key, or that every deployment and CI environment has the key. `NOT VALID` for a platform the project uses means the key does not cover that version or platform; for a platform it does not use, say it is not relevant.
 
+## Step 3 — Report first; fix only when the user asks or approves
+
+### Report first, then ask before changing anything
+
+The default is read-only. Diagnosing (running the app, the scanner and the key check) needs no permission. Modifying the user's files does.
+
+1. After the Step 2 key check, send a diagnosis message and **end your turn**. It contains: the exact message you saw, the confirmed cause (or "unconfirmed" and why), the evidence (file and line, never key values), the key-check result with its limits, and the exact change you propose (file, what changes, why).
+2. Ask plainly: "Do you want me to apply this change?" Wait for a yes. A request such as "fix it" or "why do I get this watermark" before the diagnosis is not permission for a specific edit; show the proposal first.
+3. Apply only the approved change. If you find a second problem while editing, report it and ask again. Do not widen the change.
+4. Never edit code, config, `.gitignore`, `package.json` or environment settings in the same turn as the diagnosis. The only files you may create or edit without asking are the Step 2 temporary folder and its `.gitignore` entry.
+5. If you edited without asking, say so at once, list every file changed, and offer to revert. Do not just apologise.
+
+Fix critical findings first, then errors, then warnings. For each:
+
+1. Explain the evidence line in plain words (what is wrong and why it causes the symptom). Use `references/findings.md` for detail and `references/registration-by-platform.md` for the correct registration place.
+2. Do not make the change yet. Follow "Report first, then ask before changing anything" below. Edit only after the user agrees, and ask separately before deleting anything (`node_modules`, lockfiles, caches) or editing files outside the project.
+3. Re-run the scanner. Because only one banner shows at a time, repeat until no blocking finding remains.
+
+Then report the `EDITIONS-NEEDED` result if present: list which components need which edition (`references/edition-matrix.md`) as information only. Do not ask which editions the user selected, and never ask for the key itself. Whether the key has those editions is a key issue the user checks in their Syncfusion account.
+
+## Step 4 — Re-test the original symptom
+
+A clean scan is not proof. Only the original symptom disappearing is proof.
+
+1. **Re-test it yourself first.** Repeat the Step 0 capture on the same mapped set of pages (run the app, reload the page in a fresh headless session, trigger the export if you can) and compare the new banner text with the one you quoted. Report "the banner is gone" or "it now says '<text>'".
+2. **Ask the user to re-test only what you cannot observe:** a download or watermark you cannot trigger, a CI job, a desktop popup you cannot see, or a change only the user can make (such as a new key). Give the instruction as a plain message ("Replace the key, reload `/grid` in a fresh browser session, then tell me what you see") and end your turn. Do not open a blocking question form, and do not ask about a result that has not happened yet.
+3. **Do not give the user a diagnosis of the error until the Step 2 key check has run.** Run it first, so any key or edition advice rests on a confirmed result. Banner wording about an edition stays "from the banner, not yet confirmed" even after the check, because the CLI check does not test editions; say so, list the editions the used components need, and tell the user to confirm their key's editions in their Syncfusion account. Do not ask them which editions they chose.
+4. Report a stored key found in source (`SEC-KEY-IN-SOURCE`) as one separate short note after the main result. The scanner skips this finding when `.gitignore` already lists `syncfusion-license.txt`. Never tell the user to add that entry again, and never add a duplicate line.
+
 ## Step 5 — Hand over to support
 
-If one full pass (capture → scan → fix → re-test → key check) does not solve it, stop retrying. Give the user the scanner's key-free support bundle (printed at the end, or `supportBundle` in JSON), add the validator result and the editions they selected, and direct them to https://support.syncfusion.com/. Do not suggest generating another key.
+If one full pass (capture → scan → key check → fix → re-test) does not solve it, stop retrying. Give the user the scanner's key-free support bundle (printed at the end, or `supportBundle` in JSON), add the validator result and the editions they selected, and direct them to https://support.syncfusion.com/. Do not suggest generating another key.
 
 ## Rules
 
-- Never ask for, guess, print, log, store or commit a license key, and never hide or suppress a licensing banner or watermark. The only way a key reaches you is a file in the Step 4 temporary folder (a copy of the project's own `syncfusion-license.txt`, or pasted by the user into the empty file you created; never extracted from source or config files); never open or quote it, and delete the temporary folder after the check. Never delete the project's own `syncfusion-license.txt`.
+- Never ask for, guess, print, log, store or commit a license key, and never hide or suppress a licensing banner or watermark. The only way a key reaches you is a file in the Step 2 temporary folder (a copy of the project's own `syncfusion-license.txt`, or pasted by the user into the empty file you created; never extracted from source or config files); never open or quote it, and delete the temporary folder after the check. Never delete the project's own `syncfusion-license.txt`.
 - Never conclude "cannot reproduce" from a page that has no Syncfusion component. Map components to routes and run those pages first.
 - No fix suggestions until the exact banner text is known (Step 0). The only exception is the labelled fallback in Step 0 item 5.
-- Never tell the user what the licensing error means, or state its cause as confirmed, before the Step 4 key validation has run. If it has not run, say the diagnosis is unconfirmed and ask for the key file (Step 4).
-- Never suggest regenerating or re-registering a key before Steps 1–3 and the Step 4 key check have confirmed the key is the problem.
+- Never tell the user what the licensing error means, or state its cause as confirmed, before the Step 2 key validation has run. If it has not run, say the diagnosis is unconfirmed and ask for the key file (Step 2).
+- Never suggest regenerating or re-registering a key before Steps 1, 3 and 4 and the Step 2 key check have confirmed the key is the problem.
 - Never print key values in tool output. Do not search with commands that echo matching lines from files that may contain keys (for example `findstr` or `grep` for `registerLicense`); list file names or line numbers only.
-- Unless the Step 4 check found the key valid, never edit key values or which keys are registered (including commented-out keys) to make a banner go away. If the key validated cleanly, registration problems are yours to find and suggest fixes for (see Scope).
+- Unless the Step 2 check found the key valid, never edit key values or which keys are registered (including commented-out keys) to make a banner go away. If the key validated cleanly, registration problems are yours to find and suggest fixes for (see Scope).
 - Do not ask the user key-related questions you cannot act on (editions chosen, number of keys, which key to use). Report the finding and that key issues are for the user and Syncfusion support to resolve.
 - Never say the problem is fixed until the original symptom has been re-tested, by you where you can observe it and by the user where you cannot.
 - Flutter 18.3+ and `Syncfusion.Maui.Toolkit` need no key — do not add one.

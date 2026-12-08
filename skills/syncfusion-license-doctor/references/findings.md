@@ -51,5 +51,5 @@ Every ID the scanner can report, what it means, and how it was established. Read
 
 | ID | Meaning | Basis |
 |---|---|---|
-| EDITIONS-NEEDED | Components in use that the UI Edition key does not cover, and which editions do. Ask the user which editions they generated; never ask for the key. | `edition-matrix.md`. |
+| EDITIONS-NEEDED | Components in use that the UI Edition key does not cover, and which editions do. | `edition-matrix.md`. |
 | SEC-KEY-IN-SOURCE | A key-like value is committed (source, appsettings, web.config, .env) or `syncfusion-license.txt` sits in the project. The value is never printed. | ai.syncfusion.com licensing rules. |

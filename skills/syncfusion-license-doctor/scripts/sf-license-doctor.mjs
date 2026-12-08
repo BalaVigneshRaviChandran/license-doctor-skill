@@ -70,7 +70,7 @@ const MESSAGE_RULES = [
   [/\(error\) license key is not valid/i, 'ci-only', 'The npx command could not read the key: it is malformed, truncated, or for another platform.', 'Copy the key again from the account page into SYNCFUSION_LICENSE.'],
   [/registerlicense['"]?\s+does not exist in the (current )?context/i, 'popup', 'The project does not reference Syncfusion.Licensing, or the call is outside a startup method.', 'Reference Syncfusion.Licensing (same version) and call RegisterLicense in the startup method.'],
   [/could not load (file or )?assembly.*syncfusion\.licensing/i, 'popup', 'Syncfusion assemblies have different versions, or Syncfusion.Licensing.dll was not deployed.', 'Align versions, set Copy Local = True, clean and rebuild, and check the output folder.'],
-  [/license key is invalid|license is invalid/i, 'banner', 'The key does not match this version, platform or edition, or it is malformed.', 'Run the official key validator (step 5 of the skill).'],
+  [/license key is invalid|license is invalid/i, 'banner', 'The key does not match this version, platform or edition, or it is malformed.', 'Run the official key validator (Step 2 of the skill).'],
   [/built using a trial version|include a valid license|valid license key must be included/i, 'banner', 'No key was found by the code that showed the message.', 'Check where and when the key is registered (findings below).']
 ];
 

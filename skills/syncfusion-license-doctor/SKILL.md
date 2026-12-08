@@ -28,7 +28,7 @@ This skill **confirms and reports**. It does three things: (1) run the project a
 
 It cannot resolve key-related issues: an invalid, expired, wrong-version or wrong-edition key, or which editions the customer bought. When the cause is the key, say plainly "this is a key issue I cannot resolve; check or regenerate the key in your Syncfusion account, or contact Syncfusion support", and stop. Do not ask the user questions that only they could answer about their key (which editions they selected, which keys they own, whether to add another key). The only thing you may ask for is the key file in Step 2.
 
-**Exception — the key validates cleanly.** When the Step 2 check shows the key is valid for the project's version and not expired (and no other key problem), the key itself is not the cause. Then look for how the key is registered (place, timing, duplicates, wrong platform call, a global override, several keys not joined with `;`, a key left commented out, server-side vs client-side registration) and suggest solutions. Report the finding and the proposed registration fix first, and apply it only after the user agrees (see "Report first, then ask before changing anything"). Even then, never print key values, and never swap in a different key or add a key you were not given.
+**Exception — the key validates cleanly.** When the Step 2 check shows the key is valid for the project's version and not expired (and no other key problem), the key itself is not the cause. Then look for how the key is registered (place, timing, duplicates, wrong platform call, a global override, several keys not joined with `;`, a key left commented out, server-side vs client-side registration) and suggest solutions. Report the finding and the proposed registration fix first (see Step 3). Even then, never print key values, and never swap in a different key or add a key you were not given.
 
 If validation reports a problem (wrong version, expired, not valid, platform-specific key), the key is the cause: report it and stop, as above.
 
@@ -196,7 +196,7 @@ The default is read-only. Diagnosing (running the app, the scanner and the key c
 Fix critical findings first, then errors, then warnings. For each:
 
 1. Explain the evidence line in plain words (what is wrong and why it causes the symptom). Use `references/findings.md` for detail and `references/registration-by-platform.md` for the correct registration place.
-2. Do not make the change yet. Follow "Report first, then ask before changing anything" below. Edit only after the user agrees, and ask separately before deleting anything (`node_modules`, lockfiles, caches) or editing files outside the project.
+2. Edit only as the rules above allow, and ask separately before deleting anything (`node_modules`, lockfiles, caches) or editing files outside the project.
 3. Re-run the scanner. Because only one banner shows at a time, repeat until no blocking finding remains.
 
 Then report the `EDITIONS-NEEDED` result if present: list which components need which edition (`references/edition-matrix.md`) as information only. Do not ask which editions the user selected, and never ask for the key itself. Whether the key has those editions is a key issue the user checks in their Syncfusion account.
@@ -209,6 +209,20 @@ A clean scan is not proof. Only the original symptom disappearing is proof.
 2. **Ask the user to re-test only what you cannot observe:** a download or watermark you cannot trigger, a CI job, a desktop popup you cannot see, or a change only the user can make (such as a new key). Give the instruction as a plain message ("Replace the key, reload `/grid` in a fresh browser session, then tell me what you see") and end your turn. Do not open a blocking question form, and do not ask about a result that has not happened yet.
 3. **Do not give the user a diagnosis of the error until the Step 2 key check has run.** Run it first, so any key or edition advice rests on a confirmed result. Banner wording about an edition stays "from the banner, not yet confirmed" even after the check, because the CLI check does not test editions; say so, list the editions the used components need, and tell the user to confirm their key's editions in their Syncfusion account. Do not ask them which editions they chose.
 4. Report a stored key found in source (`SEC-KEY-IN-SOURCE`) as one separate short note after the main result. The scanner skips this finding when `.gitignore` already lists `syncfusion-license.txt`. Never tell the user to add that entry again, and never add a duplicate line.
+
+### JavaScript platforms: clear caches before you reactivate the key
+
+After you fix the cause on a JavaScript platform (Web, Angular, React, Vue, Next.js and similar), tell the user to clear the build caches before they reactivate the key or re-test. Bundlers keep compiled copies of `@syncfusion/*` packages. A stale copy can keep the old registration or the old banner even though the source is now correct, and `npx syncfusion-license activate` patches only the files currently in `node_modules`.
+
+Give the user these steps, in this order:
+
+1. Stop the dev server.
+2. Delete the tool caches that apply to the project: `node_modules/.cache`, `node_modules/.vite`, `.angular`, `.next`, `.parcel-cache`. Delete only the ones that exist.
+3. If the fix changed which `@syncfusion/*` packages or versions are installed, reinstall so `node_modules` is rebuilt (`npm ci`, or delete `node_modules` and run `npm install`).
+4. Run the key activation again (`npx syncfusion-license activate`), or start the app if the key is registered with `registerLicense`.
+5. Start the app and reload in a fresh browser session (hard refresh or a private window).
+
+Follow the "ask before deleting" rule above: show these steps, and delete only after the user agrees. On Windows, the same folders can be removed in File Explorer or with `rmdir /s /q <folder>`.
 
 ## Step 5 — Hand over to support
 

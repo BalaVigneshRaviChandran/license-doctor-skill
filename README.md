@@ -82,20 +82,6 @@ expired or wrong-edition key. You fix those in your Syncfusion account.
 
 Flutter 18.3 and later, and `Syncfusion.Maui.Toolkit`, need no key. The skill does not add one.
 
-## Run the Scanner Directly
-
-The scanner is read-only, works offline and never prints keys.
-
-```bash
-node skills/syncfusion-license-doctor/scripts/sf-license-doctor.mjs <project-root> --message "<banner text>"
-```
-
-| Option | Purpose |
-| --- | --- |
-| `--message "<text>"` | The banner or error text you saw |
-| `--symptom popup\|banner\|file-watermark\|ci-only\|after-upgrade` | Where the problem appears, when it is not obvious |
-| `--json` | Machine-readable output |
-
 ## Key Handling
 
 - The agent never asks for a key in chat and never prints one.
